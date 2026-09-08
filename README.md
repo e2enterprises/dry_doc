@@ -2,14 +2,19 @@
 
 <!-- @moduledoc DryDoc -->
 
-Store all your docs in a README (or a few of them) and pull that content into
-`@moduledoc` and `@doc` annotations at compile time. Then build an
-entire docs site from there with [ex_doc](https://ex-doc.hexdocs.pm/). It seems
-backwards, but this might just be the cleanest way to maintain a fetching Github
-repo and [hexdocs.pm](https://hexdocs.pm/) presence without repeating yourself!
+Write great docs that work on both [Github.com](https://github.com) and
+[Hexdocs.pm](https://hexdocs.pm/), without repeating content between READMEs and
+source code doc comments. DryDoc allows you to pull any content from any file into
+any `@doc` or `@moduledoc` comment in your source code, automatically, at compile
+time. From there, [ExDoc](https://ex-doc.hexdocs.pm/) will build a docs site for
+you effortlessly, to be published on [Hexdocs.pm](https://hexdocs.pm/).
 
 > [!TIP]
-> Also provides styled markdown **admonitions** / **callouts** that work when rendered on Github.com AND when published on Hexdocs.pm ([ExDoc](https://ex-doc.hexdocs.pm/readme.html#admonition-blocks) uses a different syntax from [Github](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts)).
+> DryDoc also translates **admonitions** / **callouts** using
+[Github-flavored markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts)
+syntax into forms that work on [hexdocs.pm](https://hexdocs.pm/)
+(ExDoc uses
+[a different syntax](https://ex-doc.hexdocs.pm/readme.html#admonition-blocks)).
 
 ## Installation
 
@@ -17,11 +22,11 @@ Add `{:dry_doc, "~> 0.1.2"}` to your list of dependencies in `mix.exs`, then run
 
 ## Usage
 
-Write a `README.md` file. Then, in the module of your choosing, either:
+Write a `README.md` file. Then, in any module, either:
 ```elixir
-# A. Use the macro:
+# A. Use the macros:
 
-defmodule YourModule do
+defmodule Your.Module do
   import DryDoc
 
   @moduledoc doc_from_readme()
@@ -40,18 +45,21 @@ defmodule YourModule do
 end
 ```
 ```elixir
-# B. Call directly:
+# B. Call DryDoc functions directly:
 
-defmodule YourModule do
-  @moduledoc YourModule |> DryDoc.from_readme()
+defmodule Your.Module do
+  @moduledoc Your.Module |> DryDoc.from_readme()
+  # OR, @moduledoc DryDoc.from_readme(Your.Module)
 
-  @doc YourModule |> DryDoc.from_readme(:your_func)
+  @doc Your.Module |> DryDoc.from_readme(:your_func)
+  # OR, @moduledoc DryDoc.from_readme(Your.Module, :your_func)
 
   def your_func() do
     ...
   end
 
-  @doc DryDoc.from_file("SOME_OTHER_FILE.md", YourModule, :your_other_func)
+  @doc Your.Module |> DryDoc.from_file("SOME_OTHER_FILE.md", :your_other_func)
+  # OR, @doc DryDoc.from_file("SOME_OTHER_FILE.md", Your.Module, :your_other_func)
 
   def your_other_func() do
     ...
@@ -66,19 +74,19 @@ feel familiar to anyone who's written HTML.
 ```markdown
 # Welcome to my README
 
-<!-- @moduledoc YourModule -->
+<!-- @moduledoc Your.Module -->
 
 Only include this content in my @moduledoc.
 
-<!-- /@moduledoc YourModule -->
+<!-- /@moduledoc Your.Module -->
 
 Not this content.
 
-<!-- @moduledoc YourModule -->
+<!-- @moduledoc Your.Module -->
 
 Oh, actually put this content in @moduledoc too.
 
-<!-- /@moduledoc YourModule -->
+<!-- /@moduledoc Your.Module -->
 
 Bye!
 ```
@@ -88,14 +96,14 @@ For function docs, add function name after module in the annotations:
 ```markdown
 # Welcome to my README
 
-<!-- @doc YourModule.your_func -->
+<!-- @doc Your.Module.your_func -->
 
-This content is for the @doc of the YourModule.your_func function.
+This content is for the @doc of the Your.Module.your_func function.
 
-<!-- /@doc YourModule.your_func -->
+<!-- /@doc Your.Module.your_func -->
 ```
 
-## Transformations
+## Admonitions
 
 <!-- @doc DryDoc.Transformations.github_admonitions_to_ex_doc_syntax -->
 
@@ -105,11 +113,11 @@ all Github admonition syntax with an alternate form compatible with ExDoc.
 
 Github<>ExDoc style mappings (imperfect because admonition types don't match):
 ```
-NOTE      -> .info    (blue)
-TIP       -> .tip     (green)
-IMPORTANT -> .info    (blue)
-WARNING   -> .warning (yellow)
-CAUTION   -> .error   (red)
+[!NOTE]      -> {: .info}    (blue)
+[!TIP]       -> {: .tip}     (green)
+[!IMPORTANT] -> {: .info}    (blue)
+[!WARNING]   -> {: .warning} (yellow)
+[!CAUTION]   -> {: .error}   (red)
 ```
 
 <!-- /@doc DryDoc.Transformations.github_admonitions_to_ex_doc_syntax -->
@@ -117,19 +125,19 @@ CAUTION   -> .error   (red)
 Examples:
 
 > [!NOTE]
-> This will be displayed as a blue `.info` on hexdocs.pm
+> This will be displayed as a blue `.info` on hexdocs.pm with title text `Note`.
 
 > [!TIP]
-> This will be displayed as a green `.tip` on hexdocs.pm
+> This will be displayed as a green `.tip` on hexdocs.pm with title text `Tip`.
 
 > [!IMPORTANT]
-> This will be displayed as a blue `.info` on hexdocs.pm
+> This will be displayed as a blue `.info` on hexdocs.pm with title text `Important`.
 
 > [!WARNING]
-> This will be displayed as a yellow `.warning` on hexdocs.pm
+> This will be displayed as a yellow `.warning` on hexdocs.pm with title text `Warning`.
 
 > [!CAUTION]
-> This will be displayed as a red `.error` on hexdocs.pm
+> This will be displayed as a red `.error` on hexdocs.pm with title text `Caution`.
 
 <!-- @doc DryDoc.Transformations.github_admonitions_to_ex_doc_syntax -->
 
