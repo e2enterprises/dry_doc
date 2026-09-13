@@ -2,46 +2,51 @@ defmodule DryDoc do
   @moduledoc DryDoc.Reader.read("README.md", "DryDoc")
              |> DryDoc.Transformations.github_admonitions_to_ex_doc_syntax()
 
-  defmacro doc_from_readme(function \\ nil) do
+  defmacro doc_from_readme(function \\ nil, arity \\ nil) do
     module = __CALLER__.module
 
     quote do
-      from_file("README.md", unquote(module), unquote(function))
+      from_file("README.md", unquote(module), unquote(function), unquote(arity))
     end
   end
 
-  def from_readme(module, function \\ nil) do
-    from_file("README.md", module, function)
+  def from_readme(module, function \\ nil, arity \\ nil) do
+    from_file("README.md", module, function, arity)
   end
 
-  defmacro doc_from_file(file_path, function \\ nil) do
+  defmacro doc_from_file(file_path, function \\ nil, arity \\ nil) do
     module = __CALLER__.module
 
     quote do
-      from_file(unquote(file_path), unquote(module), unquote(function))
+      from_file(unquote(file_path), unquote(module), unquote(function), unquote(arity))
     end
   end
 
   # Set `function` default:
-  def from_file(module, file_path, function \\ nil)
+  def from_file(module, file_path, function \\ nil, arity \\ nil)
 
   # Allow two different orders of `module, file_path` args so both these forms work:
   # - @doc DryDoc.from_file("my_file.md", MyModule, :my_function)
   # - @doc MyModule |> DryDoc.from_file("my_file.md", :my_function)
-  def from_file(module, file_path, function)
+  def from_file(module, file_path, function, arity)
       when is_atom(module) and is_binary(file_path) do
-    from_file(file_path, module, function)
+    from_file(file_path, module, function, arity)
   end
 
-  def from_file(file_path, module, function)
+  def from_file(file_path, module, function, arity)
       when is_atom(module) and is_binary(file_path) do
     module_str = module |> to_string() |> String.replace_prefix("Elixir.", "")
 
     annotation_label =
-      if function != nil and is_atom(function) do
-        "#{module_str}." <> (function |> to_string())
-      else
-        module_str
+      cond do
+        function != nil and is_atom(function) and arity != nil and is_number(arity) ->
+          "#{module_str}." <> to_string(function) <> "/" <> to_string(arity)
+
+        function != nil and is_atom(function) ->
+          "#{module_str}." <> to_string(function)
+
+        true ->
+          module_str
       end
 
     DryDoc.Reader.read(file_path, annotation_label)

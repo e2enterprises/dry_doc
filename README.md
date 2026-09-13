@@ -37,9 +37,15 @@ defmodule Your.Module do
     ...
   end
 
-  @doc doc_from_file("SOME_OTHER_FILE.md", :your_other_func)
+  @doc doc_from_file("SOME_OTHER_FILE.md", :your_other_func, 1)
 
-  def your_other_func() do
+  def your_other_func(arg1) do
+    ...
+  end
+
+  @doc doc_from_file("SOME_OTHER_FILE.md", :your_other_func, 2)
+
+  def your_other_func(arg1, arg2) do
     ...
   end
 end
@@ -58,10 +64,15 @@ defmodule Your.Module do
     ...
   end
 
-  @doc Your.Module |> DryDoc.from_file("SOME_OTHER_FILE.md", :your_other_func)
-  # OR, @doc DryDoc.from_file("SOME_OTHER_FILE.md", Your.Module, :your_other_func)
+  @doc Your.Module |> DryDoc.from_file("SOME_OTHER_FILE.md", :your_other_func, 1)
 
-  def your_other_func() do
+  def your_other_func(arg1) do
+    ...
+  end
+
+  @doc DryDoc.from_file("SOME_OTHER_FILE.md", Your.Module, :your_other_func, 2)
+
+  def your_other_func(arg1, arg2) do
     ...
   end
 end
@@ -101,6 +112,12 @@ For function docs, add function name after module in the annotations:
 This content is for the @doc of the Your.Module.your_func function.
 
 <!-- /@doc Your.Module.your_func -->
+
+<!-- @doc Your.Module.your_other_func/2 -->
+
+This content is for the @doc of the Your.Module.your_other_func/2 function.
+
+<!-- /@doc Your.Module.your_other_func/2 -->
 ```
 
 ## Admonitions
