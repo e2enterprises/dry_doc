@@ -1,6 +1,7 @@
 defmodule DryDoc do
   @moduledoc DryDoc.Reader.read("README.md", "DryDoc")
              |> DryDoc.Transformations.github_admonitions_to_ex_doc_syntax()
+             |> DryDoc.Transformations.rewrite_internal_links_for_ex_doc()
 
   defmacro doc_from_readme(function \\ nil, arity \\ nil) do
     module = __CALLER__.module
@@ -51,6 +52,7 @@ defmodule DryDoc do
 
     DryDoc.Reader.read(file_path, annotation_label)
     |> DryDoc.Transformations.github_admonitions_to_ex_doc_syntax()
+    |> DryDoc.Transformations.rewrite_internal_links_for_ex_doc()
   end
 
   def before_closing_head_tag_hide_pages_tab(:epub), do: nil

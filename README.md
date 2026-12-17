@@ -10,7 +10,7 @@ time. From there, [ExDoc](https://ex-doc.hexdocs.pm/) will build a docs site for
 you effortlessly, to be published on [Hexdocs.pm](https://hexdocs.pm/).
 
 > [!TIP]
-> DryDoc also translates **admonitions** / **callouts** using
+> DryDoc also translates [**admonitions** / **callouts**](#admonitions) using
 [Github-flavored markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts)
 syntax into forms that work on [hexdocs.pm](https://hexdocs.pm/)
 (ExDoc uses
