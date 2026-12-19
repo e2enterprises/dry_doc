@@ -1,8 +1,15 @@
 build: # build dry_doc
-  mix compile --force
+	mix compile --force
 
 docs: build # build docs site
-  mix docs
+	mix docs
 
 read: docs # open the docs site after building
-  open doc/index.html
+	open doc/index.html
+
+format: # run automatic code formatter
+	mix format
+
+check: # run dialyzer (https://www.erlang.org/docs/20/man/dialyzer.html)
+	mix dialyzer
+

@@ -12,10 +12,6 @@ _Transformations fix internal links and Markdown admonitions blocks so they work
 [![license](https://img.shields.io/github/license/e2enterprises/dry_doc.svg?color=blue)](https://github.com/e2enterprises/dry_doc/blob/master/LICENSE)
 [![create! don't generate](https://raw.githubusercontent.com/e2enterprises/zmex/refs/heads/main/priv/static/images/create-dont-generate.svg)](https://createdontgenerate.com)
 
-<!-- /@moduledoc DryDoc -->
-
-<!-- @moduledoc DryDoc -->
-
 Write great docs that work on both [Github.com](https://github.com) and
 [Hexdocs.pm](https://hexdocs.pm/). DryDoc fluidly manages content between READMEs and
 `@doc` or `@moduledoc` comments in your source code, with zero overhead at compile
