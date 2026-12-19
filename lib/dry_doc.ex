@@ -3,38 +3,50 @@ defmodule DryDoc do
              |> DryDoc.Transformations.github_admonitions_to_ex_doc_syntax()
              |> DryDoc.Transformations.rewrite_internal_links_for_ex_doc()
 
-  defmacro doc_from_readme(function \\ nil, arity \\ nil) do
+  defmacro doc_from_readme(function \\ nil, arity \\ nil, opts \\ []) do
     module = __CALLER__.module
 
     quote do
-      from_file("README.md", unquote(module), unquote(function), unquote(arity))
+      from_file(
+        "README.md",
+        unquote(module),
+        unquote(function),
+        unquote(arity),
+        unquote(opts)
+      )
     end
   end
 
-  def from_readme(module, function \\ nil, arity \\ nil) do
-    from_file("README.md", module, function, arity)
+  def from_readme(module, function \\ nil, arity \\ nil, opts \\ []) do
+    from_file("README.md", module, function, arity, opts)
   end
 
-  defmacro doc_from_file(file_path, function \\ nil, arity \\ nil) do
+  defmacro doc_from_file(file_path, function \\ nil, arity \\ nil, opts \\ []) do
     module = __CALLER__.module
 
     quote do
-      from_file(unquote(file_path), unquote(module), unquote(function), unquote(arity))
+      from_file(
+        unquote(file_path),
+        unquote(module),
+        unquote(function),
+        unquote(arity),
+        unquote(opts)
+      )
     end
   end
 
   # Set `function` default:
-  def from_file(module, file_path, function \\ nil, arity \\ nil)
+  def from_file(module, file_path, function \\ nil, arity \\ nil, opts \\ [])
 
   # Allow two different orders of `module, file_path` args so both these forms work:
   # - @doc DryDoc.from_file("my_file.md", MyModule, :my_function)
   # - @doc MyModule |> DryDoc.from_file("my_file.md", :my_function)
-  def from_file(module, file_path, function, arity)
+  def from_file(module, file_path, function, arity, opts)
       when is_atom(module) and is_binary(file_path) do
-    from_file(file_path, module, function, arity)
+    from_file(file_path, module, function, arity, opts)
   end
 
-  def from_file(file_path, module, function, arity)
+  def from_file(file_path, module, function, arity, opts)
       when is_atom(module) and is_binary(file_path) do
     module_str = module |> to_string() |> String.replace_prefix("Elixir.", "")
 
@@ -50,9 +62,16 @@ defmodule DryDoc do
           module_str
       end
 
-    DryDoc.Reader.read(file_path, annotation_label)
-    |> DryDoc.Transformations.github_admonitions_to_ex_doc_syntax()
-    |> DryDoc.Transformations.rewrite_internal_links_for_ex_doc()
+    markdown =
+      DryDoc.Reader.read(file_path, annotation_label)
+      |> DryDoc.Transformations.github_admonitions_to_ex_doc_syntax(opts)
+      |> DryDoc.Transformations.rewrite_internal_links_for_ex_doc(opts)
+
+    if Keyword.get(opts, :debug) do
+      IO.puts(markdown)
+    end
+
+    markdown
   end
 
   def before_closing_head_tag_hide_pages_tab(:epub), do: nil
