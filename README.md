@@ -51,19 +51,19 @@ defmodule Your.Module do
 
   @moduledoc doc_from_readme()
 
-  @doc doc_from_readme(:your_func)
+  @doc doc_from_readme(function: :your_func)
 
   def your_func() do
     ...
   end
 
-  @doc doc_from_file("SOME_OTHER_FILE.md", :your_other_func, 1)
+  @doc doc_from_file("SOME_OTHER_FILE.md", function: :your_other_func, arity: 1)
 
   def your_other_func(arg1) do
     ...
   end
 
-  @doc doc_from_file("SOME_OTHER_FILE.md", :your_other_func, 2)
+  @doc doc_from_file("SOME_OTHER_FILE.md", function: :your_other_func, arity: 2)
 
   def your_other_func(arg1, arg2) do
     ...
@@ -78,19 +78,19 @@ defmodule Your.Module do
   # OR, @moduledoc DryDoc.from_readme(Your.Module)
 
   @doc Your.Module |> DryDoc.from_readme(:your_func)
-  # OR, @moduledoc DryDoc.from_readme(Your.Module, :your_func)
+  # OR, @moduledoc DryDoc.from_readme(Your.Module, function: :your_func)
 
   def your_func() do
     ...
   end
 
-  @doc Your.Module |> DryDoc.from_file("SOME_OTHER_FILE.md", :your_other_func, 1)
+  @doc Your.Module |> DryDoc.from_file("SOME_OTHER_FILE.md", function: :your_other_func, arity: 1)
 
   def your_other_func(arg1) do
     ...
   end
 
-  @doc DryDoc.from_file("SOME_OTHER_FILE.md", Your.Module, :your_other_func, 2)
+  @doc DryDoc.from_file("SOME_OTHER_FILE.md", Your.Module, function: :your_other_func, arity: 2)
 
   def your_other_func(arg1, arg2) do
     ...

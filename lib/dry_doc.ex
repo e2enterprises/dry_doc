@@ -3,52 +3,42 @@ defmodule DryDoc do
              |> DryDoc.Transformations.github_admonitions_to_ex_doc_syntax()
              |> DryDoc.Transformations.rewrite_internal_links_for_ex_doc()
 
-  defmacro doc_from_readme(function \\ nil, arity \\ nil, opts \\ []) do
+  defmacro doc_from_readme(opts \\ []) do
     module = __CALLER__.module
 
     quote do
-      from_file(
-        "README.md",
-        unquote(module),
-        unquote(function),
-        unquote(arity),
-        unquote(opts)
-      )
+      from_file("README.md", unquote(module), unquote(opts))
     end
   end
 
-  def from_readme(module, function \\ nil, arity \\ nil, opts \\ []) do
-    from_file("README.md", module, function, arity, opts)
+  def from_readme(module, opts \\ []) do
+    from_file("README.md", module, opts)
   end
 
-  defmacro doc_from_file(file_path, function \\ nil, arity \\ nil, opts \\ []) do
+  defmacro doc_from_file(file_path, opts \\ []) do
     module = __CALLER__.module
 
     quote do
-      from_file(
-        unquote(file_path),
-        unquote(module),
-        unquote(function),
-        unquote(arity),
-        unquote(opts)
-      )
+      from_file(unquote(file_path), unquote(module), unquote(opts))
     end
   end
 
   # Set `function` default:
-  def from_file(module, file_path, function \\ nil, arity \\ nil, opts \\ [])
+  def from_file(module, file_path, opts \\ [])
 
   # Allow two different orders of `module, file_path` args so both these forms work:
   # - @doc DryDoc.from_file("my_file.md", MyModule, :my_function)
   # - @doc MyModule |> DryDoc.from_file("my_file.md", :my_function)
-  def from_file(module, file_path, function, arity, opts)
+  def from_file(module, file_path, opts)
       when is_atom(module) and is_binary(file_path) do
-    from_file(file_path, module, function, arity, opts)
+    from_file(file_path, module, opts)
   end
 
-  def from_file(file_path, module, function, arity, opts)
+  def from_file(file_path, module, opts)
       when is_atom(module) and is_binary(file_path) do
     module_str = module |> to_string() |> String.replace_prefix("Elixir.", "")
+    function = Keyword.get(opts, :function)
+    arity = Keyword.get(opts, :arity)
 
     annotation_label =
       cond do
