@@ -1,21 +1,4 @@
 defmodule DryDoc.Transformations do
-  def transform_markdown_outside_code_fences(markdown, transform_fn) do
-    md_fenced_code_pattern = ~r/\n```[a-z]*\n(.*?)\n```\n/s
-
-    transformed_markdown =
-      for part <- Regex.split(md_fenced_code_pattern, markdown, include_captures: true),
-          reduce: "" do
-        md ->
-          if String.starts_with?(part, "\n```") do
-            md <> part
-          else
-            md <> transform_fn.(part)
-          end
-      end
-
-    transformed_markdown
-  end
-
   @doc DryDoc.Reader.read(
          "README.md",
          "DryDoc.Transformations.github_admonitions_to_ex_doc_syntax"
@@ -81,5 +64,22 @@ defmodule DryDoc.Transformations do
         end
       end)
     end
+  end
+
+  defp transform_markdown_outside_code_fences(markdown, transform_fn) do
+    md_fenced_code_pattern = ~r/\n```[a-z]*\n(.*?)\n```\n/s
+
+    transformed_markdown =
+      for part <- Regex.split(md_fenced_code_pattern, markdown, include_captures: true),
+          reduce: "" do
+        md ->
+          if String.starts_with?(part, "\n```") do
+            md <> part
+          else
+            md <> transform_fn.(part)
+          end
+      end
+
+    transformed_markdown
   end
 end
