@@ -12,12 +12,10 @@ _Transformations fix links and Markdown admonitions blocks so they work across a
 [![license](https://img.shields.io/github/license/e2enterprises/dry_doc.svg?color=blue)](https://github.com/e2enterprises/dry_doc/blob/master/LICENSE)
 [![create! don't generate](https://raw.githubusercontent.com/e2enterprises/zmex/refs/heads/main/priv/static/images/create-dont-generate.svg)](https://createdontgenerate.com)
 
-Write great docs that work on both [GitHub.com](https://github.com) and
-[Hexdocs.pm](https://hexdocs.pm/). DryDoc fluidly manages content between READMEs and
-`@doc` or `@moduledoc` comments in your source code, with zero overhead at compile
-time.\
-From there, the wonderful [ExDoc](https://ex-doc.hexdocs.pm/) will build an entire
-docs site for publication on [Hexdocs.pm](https://hexdocs.pm/).
+DryDoc fluidly manages content between READMEs and `@doc` or `@moduledoc` comments
+in your source code, with zero overhead at compile time. From there, the wonderful
+[ExDoc](https://ex-doc.hexdocs.pm/) will build an entire docs site for publication
+on [Hex.pm](https://hex.pm/) and  [Hexdocs.pm](https://hexdocs.pm/).
 
 > [!NOTE]
 > DryDoc transforms links to section-headings within Markdown so these links work
