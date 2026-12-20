@@ -2,12 +2,18 @@ defmodule DryDoc do
   @moduledoc DryDoc.Reader.read("README.md", "DryDoc")
              |> DryDoc.Transformations.github_admonitions_to_ex_doc_syntax()
              |> DryDoc.Transformations.rewrite_internal_links_for_ex_doc()
+             |> DryDoc.Writer.write(__ENV__, ex_comment_paragraphs: 1)
+
+  ## ***Docs everywhere, without the repetition.***
+  ## _Seamlessly manage content between [GitHub.com](https://github.com), [Hex.pm](https://hex.pm/), and [Hexdocs.pm](https://hexdocs.pm/)._
+  ## _Transformations fix links and Markdown admonitions blocks so they work across all three._
 
   defmacro doc_from_readme(opts \\ []) do
+    opts = Keyword.put(opts, :env, %{file: __CALLER__.file, line: __CALLER__.line})
     module = __CALLER__.module
 
     quote do
-      from_file("README.md", unquote(module), unquote(opts))
+      from_file("README.md", unquote(module), unquote(Macro.escape(opts)))
     end
   end
 
@@ -16,10 +22,11 @@ defmodule DryDoc do
   end
 
   defmacro doc_from_file(file_path, opts \\ []) do
+    opts = Keyword.put(opts, :env, %{file: __CALLER__.file, line: __CALLER__.line})
     module = __CALLER__.module
 
     quote do
-      from_file(unquote(file_path), unquote(module), unquote(opts))
+      from_file(unquote(file_path), unquote(module), unquote(Macro.escape(opts)))
     end
   end
 
@@ -36,9 +43,13 @@ defmodule DryDoc do
 
   def from_file(file_path, module, opts)
       when is_atom(module) and is_binary(file_path) do
-    module_str = module |> to_string() |> String.replace_prefix("Elixir.", "")
     function = Keyword.get(opts, :function)
     arity = Keyword.get(opts, :arity)
+    env = Keyword.get(opts, :env)
+    comments = Keyword.get(opts, :ex_comments, false)
+    paragraphs = Keyword.get(opts, :ex_comment_paragraphs, 0)
+
+    module_str = module |> to_string() |> String.replace_prefix("Elixir.", "")
 
     annotation_label =
       cond do
@@ -56,6 +67,20 @@ defmodule DryDoc do
       DryDoc.Reader.read(file_path, annotation_label)
       |> DryDoc.Transformations.github_admonitions_to_ex_doc_syntax(opts)
       |> DryDoc.Transformations.rewrite_internal_links_for_ex_doc(opts)
+
+    if comments or (is_integer(paragraphs) and paragraphs > 0) do
+      case env do
+        %{file: file, line: line} ->
+          DryDoc.Writer.write(markdown, %{file: file, line: line}, opts)
+
+        _ ->
+          IO.puts(
+            "Warning: __ENV__ for #{module}#{function || ""} was invalid or not" <>
+              " provided, so source code comments cannot be managed automatically." <>
+              " You can fix this by passing `env: __ENV__` when you call DryDoc."
+          )
+      end
+    end
 
     if Keyword.get(opts, :debug) do
       IO.puts(markdown)

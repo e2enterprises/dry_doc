@@ -2,7 +2,7 @@
 
 <!-- @moduledoc DryDoc -->
 
-_**Docs everywhere, without the repetition.**_
+***Docs everywhere, without the repetition.***
 _Seamlessly manage content between [GitHub.com](https://github.com), [Hex.pm](https://hex.pm/), and [Hexdocs.pm](https://hexdocs.pm/)._
 _Transformations fix links and Markdown admonitions blocks so they work across all three._
 
@@ -20,7 +20,7 @@ on [Hex.pm](https://hex.pm/) and  [Hexdocs.pm](https://hexdocs.pm/).
 > [!NOTE]
 > DryDoc transforms links to section-headings within Markdown so these links work
 > consistently across GitHub, [Hex.pm](https://hex.pm/), and [Hexdocs.pm](https://hexdocs.pm/).
-> See [_**Internal Links**_](#internal-links) for more information.
+> See [***Internal Links***](#internal-links) for more information.
 
 > [!TIP]
 > DryDoc also translates Markdown [admonitions / callouts](#admonitions) using
@@ -28,7 +28,7 @@ on [Hex.pm](https://hex.pm/) and  [Hexdocs.pm](https://hexdocs.pm/).
 syntax into forms that work on [Hexdocs.pm](https://hexdocs.pm/)
 (ExDoc uses
 [a different syntax](https://ex-doc.hexdocs.pm/readme.html#admonition-blocks)).
-> See [_**Admonition Blocks**_](#admonition-blocks) for more information.
+> See [***Admonition Blocks***](#admonition-blocks) for more information.
 
 ## Installation
 
@@ -36,10 +36,8 @@ Add `{:dry_doc, "~> 0.1.3"}` to your list of dependencies in `mix.exs`, then run
 
 ## Usage
 
-Write a `README.md` file. Then, in any module, either:
+Write a `README.md` file. Then, in any module, `import DryDoc` and call `doc_from_readme` (or `doc_from_file` for other files) to populate `@moduledoc` and function `@doc` contents without copyng docs from elsewhere:
 ```elixir
-# A. Use the macros:
-
 defmodule Your.Module do
   import DryDoc
 
@@ -64,37 +62,13 @@ defmodule Your.Module do
   end
 end
 ```
-```elixir
-# B. Call DryDoc functions directly:
 
-defmodule Your.Module do
-  @moduledoc Your.Module |> DryDoc.from_readme()
-  # OR, @moduledoc DryDoc.from_readme(Your.Module)
+> [!TIP]
+> If you prefer to avoid macros, DryDoc functions can also be used directly.\
+> See [***Calling DryDoc Functions Directly***](#calling-drydoc-functions-directly)
+> for more information.
 
-  @doc Your.Module |> DryDoc.from_readme(:your_func)
-  # OR, @moduledoc DryDoc.from_readme(Your.Module, function: :your_func)
-
-  def your_func() do
-    ...
-  end
-
-  @doc Your.Module |> DryDoc.from_file("SOME_OTHER_FILE.md", function: :your_other_func, arity: 1)
-
-  def your_other_func(arg1) do
-    ...
-  end
-
-  @doc DryDoc.from_file("SOME_OTHER_FILE.md", Your.Module, function: :your_other_func, arity: 2)
-
-  def your_other_func(arg1, arg2) do
-    ...
-  end
-end
-```
-If you want to pull only certain sections from `README.md`, use annotations in the
-README markdown.\
-The `<!-- open --> ... <!-- /close -->` backslash scheme should
-feel familiar to anyone who's written HTML.
+To only pull certain sections of your README into `@moduledoc`s, add HTML comment annotations as follows:
 
 ```markdown
 # Welcome to my README
@@ -134,27 +108,67 @@ This content is for the @doc of the Your.Module.your_other_func/2 function.
 <!-- /@doc Your.Module.your_other_func/2 -->
 ```
 
+## Writing docs back to Elixir files
+
+It can be desireable to keep some doc content visible adjacent to Elixir code it's
+relevant to. Errant developers perusing source files will benefit from documentation
+inline next to functions they're exploring. DryDoc can manage this for you:
+
+```elixir
+defmodule Your.Module do
+  import DryDoc
+
+  @moduledoc doc_from_readme(ex_comment_paragraphs: 1)
+
+  ## The first paragraph from README.md will be placed here as a code comment
+  ## every time `mix docs` is run. This operation is idempotent.
+
+  @doc doc_from_readme(function: :your_func, ex_comments: true)
+
+  ## All content from README.md between
+  ## <!-- @doc Your.Module.your_func --> ... <!-- /@doc Your.Module.your_func -->
+  ## annotations will be placed here every time `mix docs` is run.
+
+  ## This operation is also idempotent.
+
+  def your_func() do
+    ...
+  end
+end
+```
+This provides the best of both worlds: docs wherever you need them, with no
+possibility of doc-rot causing them to get out-of-sync with one another.
+
+> [!TIP]
+> "##" is used to prefix DryDoc-managed code comments so that adjacent comments
+> can remain untouched. If you prefer a different comment prefix, use the option
+> `ex_comment_prefix: #PREFIX_HERE#` when calling DryDoc. Note that the prefix
+> must begin with a "#" character.
+
 ## Internal Links
 
 <!-- @doc DryDoc.Transformations.rewrite_internal_links_for_ex_doc -->
 
-Links of the form `[link title](#section-title)`, which normally move the page to a
-specific section within a Markdown document, work in slightly different ways between
-[GitHub](https://github.com), [Hex.pm](https://hex.pm), and [Hexdocs.pm](https://hexdocs.pm):
+Links of the form `[link title](#section-title)`, which normally move the page
+to a specific section within a Markdown document, work in slightly different
+ways between [GitHub](https://github.com), [Hex.pm](https://hex.pm), and
+[Hexdocs.pm](https://hexdocs.pm):
 
-- On [GitHub](https://github.com), internal links work as expected. A Markdown link
-`[link title](#section-title)` will move the page to a section with Markdown header
-`## Section Title`.
+- [GitHub](https://github.com): Links work as expected.
+`[link title](#section-title)` will move the page to a section
+with Markdown header `## Section Title`.
 
-- On [Hex.pm](https://hex.pm), the prefix `user-content-` is added to the section ID
-attribute when Markdown is rendered. DryDoc adds this prefix to internal links within
-the Markdown it processes, so they continue to link to appropriate sections.
+- [Hex.pm](https://hex.pm): The prefix `user-content-` is added to the
+section ID attribute when Markdown is rendered. DryDoc adds this prefix
+to internal links within the Markdown it processes, so they continue to
+link to appropriate sections.
 
-- On [Hexdocs.pm](https://hexdocs.pm), no ID attribute is rendered with section
-headers, which makes it impossible for internal links to reference them. DryDoc adds
-an invisible `<span id="user-content-section-title"></span>` element above each
-section header (`user-content-` prefix is included so links transformed for
-[Hex.pm](https://hex.pm) also work on [Hexdocs.pm](https://hexdocs.pm).
+- [Hexdocs.pm](https://hexdocs.pm): No ID attribute is rendered with
+section headers, which makes it impossible for internal links to reference
+them. DryDoc adds an invisible `<span id="user-content-section-title"></span>`
+element above each section header (`user-content-` prefix is included so
+links transformed for [Hex.pm](https://hex.pm) also work on
+[Hexdocs.pm](https://hexdocs.pm).
 
 Disable internal link transformations by passing `link_transform: false`
 as an option anywhere you call DryDoc:
@@ -278,6 +292,48 @@ sidebar is opened on mobile devices.
 ### Extras Before / After
 
 ![Extras before & after screenshots](https://raw.githubusercontent.com/e2enterprises/dry_doc/refs/heads/main/priv/static/images/extras-before-after.png)
+
+## Calling DryDoc Functions Directly
+
+DryDoc can be used without macros, if preferred:
+
+```elixir
+defmodule Your.Module do
+  @moduledoc Your.Module |> DryDoc.from_readme(env: __ENV__)
+  # OR, @moduledoc DryDoc.from_readme(Your.Module, env: __ENV__)
+  # Equivalent macro call: @moduledoc doc_from_readme()
+
+  @doc Your.Module |> DryDoc.from_readme(:your_func, env: __ENV__)
+  # OR, @moduledoc DryDoc.from_readme(Your.Module, env: __ENV__, function: :your_func)
+  # Equivalent macro call: @moduledoc doc_from_readme(function: :your_func)
+
+  def your_func() do
+    ...
+  end
+
+  @doc Your.Module |> DryDoc.from_file("SOME_OTHER_FILE.md", env: __ENV__, function: :your_other_func, arity: 1)
+  # Equivalent macro call: @moduledoc doc_from_file("SOME_OTHER_FILE.md", function: :your_other_func, arity: 1)
+
+  def your_other_func(arg1) do
+    ...
+  end
+
+  @doc DryDoc.from_file("SOME_OTHER_FILE.md", Your.Module, env: __ENV__, function: :your_other_func, arity: 2)
+  # Equivalent macro call: @moduledoc doc_from_file("SOME_OTHER_FILE.md", function: :your_other_func, arity: 2)
+
+  def your_other_func(arg1, arg2) do
+    ...
+  end
+end
+```
+
+> [!NOTE]
+> When calling DryDoc functions above, `env: __ENV__` is passed which gives DryDoc
+> awareness of what file, module, and line it was invoked from. This is necessary
+> when source-code docs are managed automatically via DryDoc options
+> `ex_comments: true` and `ex_comment_paragraphs: N`. If you're not using these
+> options, `env: __ENV__` can be omitted. It's not necessary at all when DryDoc
+> macros are used because macros have access to `__CALLER__` for this information.
 
 ## Prior Art
 
