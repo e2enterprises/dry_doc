@@ -3,8 +3,8 @@
 <!-- @moduledoc DryDoc -->
 
 _**Docs everywhere, without the repetition.**_
-_Seamlessly manage content between Github, Hex.pm, and Hexdocs.pm._
-_Transformations fix internal links and Markdown admonitions blocks so they work anywhere._
+_Seamlessly manage content between [GitHub.com](https://github.com), [Hex.pm](https://hex.pm/), and [Hexdocs.pm](https://hexdocs.pm/)._
+_Transformations fix links and Markdown admonitions blocks so they work across all three._
 
 [![format](https://github.com/e2enterprises/dry_doc/workflows/format/badge.svg)](https://github.com/e2enterprises/dry_doc/actions)
 [![dialyzer](https://github.com/e2enterprises/dry_doc/workflows/dialyzer/badge.svg)](https://github.com/e2enterprises/dry_doc/actions)
@@ -12,7 +12,7 @@ _Transformations fix internal links and Markdown admonitions blocks so they work
 [![license](https://img.shields.io/github/license/e2enterprises/dry_doc.svg?color=blue)](https://github.com/e2enterprises/dry_doc/blob/master/LICENSE)
 [![create! don't generate](https://raw.githubusercontent.com/e2enterprises/zmex/refs/heads/main/priv/static/images/create-dont-generate.svg)](https://createdontgenerate.com)
 
-Write great docs that work on both [Github.com](https://github.com) and
+Write great docs that work on both [GitHub.com](https://github.com) and
 [Hexdocs.pm](https://hexdocs.pm/). DryDoc fluidly manages content between READMEs and
 `@doc` or `@moduledoc` comments in your source code, with zero overhead at compile
 time.\
@@ -21,13 +21,13 @@ docs site for publication on [Hexdocs.pm](https://hexdocs.pm/).
 
 > [!NOTE]
 > DryDoc transforms links to section-headings within Markdown so these links work
-> consistently across Github, [hex.pm](https://hex.pm/), and [hexdocs.pm](https://hexdocs.pm/).
+> consistently across GitHub, [Hex.pm](https://hex.pm/), and [Hexdocs.pm](https://hexdocs.pm/).
 > See [_**Internal Links**_](#internal-links) for more information.
 
 > [!TIP]
 > DryDoc also translates Markdown [admonitions / callouts](#admonitions) using
-[Github-flavored markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts)
-syntax into forms that work on [hexdocs.pm](https://hexdocs.pm/)
+[GitHub-flavored markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts)
+syntax into forms that work on [Hexdocs.pm](https://hexdocs.pm/)
 (ExDoc uses
 [a different syntax](https://ex-doc.hexdocs.pm/readme.html#admonition-blocks)).
 > See [_**Admonition Blocks**_](#admonition-blocks) for more information.
@@ -142,9 +142,9 @@ This content is for the @doc of the Your.Module.your_other_func/2 function.
 
 Links of the form `[link title](#section-title)`, which normally move the page to a
 specific section within a Markdown document, work in slightly different ways between
-[Github](https://github.com), [Hex.pm](https://hex.pm), and [Hexdocs.pm](https://hexdocs.pm):
+[GitHub](https://github.com), [Hex.pm](https://hex.pm), and [Hexdocs.pm](https://hexdocs.pm):
 
-- On [Github](https://github.com), internal links work as expected. A Markdown link
+- On [GitHub](https://github.com), internal links work as expected. A Markdown link
 `[link title](#section-title)` will move the page to a section with Markdown header
 `## Section Title`.
 
@@ -177,11 +177,11 @@ To disable all transformations at once, instead use `transform: false`.
 
 <!-- @doc DryDoc.Transformations.github_admonitions_to_ex_doc_syntax -->
 
-Github-flavored Markdown and ExDoc use different syntax for Admonitions,
+GitHub-flavored Markdown and ExDoc use different syntax for Admonitions,
 aka "alerts", "callouts", "tips", or "notes". This transformation replaces
-all Github admonition syntax with an alternate form compatible with ExDoc.
+all GitHub admonition syntax with an alternate form compatible with ExDoc.
 
-Github<>ExDoc style mappings (imperfect because admonition types don't match):
+GitHub<>ExDoc style mappings (imperfect because admonition types don't match):
 ```
 [!NOTE]      -> {: .info}    (blue)
 [!TIP]       -> {: .tip}     (green)
