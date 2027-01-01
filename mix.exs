@@ -46,6 +46,7 @@ defmodule DryDoc.MixProject do
       {:ex_doc, "~> 0.34", only: :dev, runtime: false},
       {:makeup_js, "~> 0.1.0", only: :dev, runtime: false},
       {:makeup_diff, "~> 0.1.0", only: :dev, runtime: false},
+      {:makeup_html, "~> 1.0", only: :dev, runtime: false},
       {:dialyxir, "~> 1.4.9", only: [:dev, :test], runtime: false},
       {:burnish, "~> 0.1", only: [:dev, :test], runtime: false}
     ]

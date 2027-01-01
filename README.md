@@ -70,7 +70,7 @@ end
 
 To only pull certain sections of your README into `@moduledoc`s, add HTML comment annotations as follows:
 
-```markdown
+```html
 # Welcome to my README
 
 <!-- @moduledoc Your.Module -->
@@ -92,7 +92,7 @@ Bye!
 
 For function docs, add function name after module in the annotations:
 
-```markdown
+```html
 # Welcome to my README
 
 <!-- @doc Your.Module.your_func -->
