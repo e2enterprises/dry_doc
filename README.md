@@ -32,7 +32,7 @@ syntax into forms that work on [Hexdocs.pm](https://hexdocs.pm/)
 
 ## Installation
 
-Add `{:dry_doc, "~> 0.1.3"}` to your list of dependencies in `mix.exs`, then run `mix deps.get`.
+Add `{:dry_doc, "~> 0.1.4"}` to your list of dependencies in `mix.exs`, then run `mix deps.get`.
 
 ## Usage
 
